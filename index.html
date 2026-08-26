@@ -350,6 +350,51 @@
             modal.style.display = 'none';
             reportForm.reset();
         }
+        // Close when clicking outside modal box
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+
+    // Handle Form Submit (Person 3: Dynamic Card Rendering)
+    reportForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // 1. Get values from form inputs
+        const inputs = reportForm.querySelectorAll('input');
+        const title = inputs[0].value;
+        const location = inputs[1].value;
+        const category = reportForm.querySelector('select').value;
+        const description = reportForm.querySelector('textarea').value;
+        
+        // 2. Determine Lost or Found styling
+        const isLost = modalTitle.innerText.includes('Lost');
+        const badgeClass = isLost ? 'badge-lost' : 'badge-found';
+        const badgeText = isLost ? 'Lost' : 'Found';
+        const btnText = isLost ? 'Contact Owner' : 'Claim Item';
+
+        // 3. Create card element
+        const newCard = document.createElement('div');
+        newCard.className = 'item-card';
+        newCard.setAttribute('data-category', category);
+
+        newCard.innerHTML = `
+            <div class="card-header">
+                <span class="badge ${badgeClass}">${badgeText}</span>
+                <span class="item-detail">Just now</span>
+            </div>
+            <h3 class="item-title">${title}</h3>
+            <p class="item-detail"><strong>Location:</strong> ${location}</p>
+            <p class="item-detail">${description}</p>
+            <button class="claim-btn">${btnText}</button>
+        `;
+
+        // 4. Add card to grid and close modal
+        document.getElementById('itemsGrid').prepend(newCard);
+        closeModal();
+    });
+</script>
 
         // Close when clicking outside modal box
         window.onclick = function(event) {
