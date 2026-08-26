@@ -251,6 +251,7 @@
 <body>
 
     <div class="container">
+        <!-- Header Section (Person 1 & Person 2) -->
         <header>
             <div class="logo-section">
                 <h1>FindNest</h1>
@@ -262,6 +263,7 @@
             </div>
         </header>
 
+        <!-- Search & Filter Controls (Person 1 & Person 4) -->
         <div class="controls">
             <input type="text" class="search-bar" placeholder="Search items by keyword...">
             <select class="filter-select">
@@ -273,8 +275,9 @@
             </select>
         </div>
 
+        <!-- Dynamic Items Grid Container (Person 1 & Person 3) -->
         <main class="items-grid" id="itemsGrid">
-            <div class="item-card">
+            <div class="item-card" data-category="accessories">
                 <div class="card-header">
                     <span class="badge badge-lost">Lost</span>
                     <span class="item-detail">2 hrs ago</span>
@@ -285,7 +288,7 @@
                 <button class="claim-btn">Contact Owner</button>
             </div>
 
-            <div class="item-card">
+            <div class="item-card" data-category="electronics">
                 <div class="card-header">
                     <span class="badge badge-found">Found</span>
                     <span class="item-detail">5 hrs ago</span>
@@ -298,7 +301,7 @@
         </main>
     </div>
 
-    <!-- Report Item Modal -->
+    <!-- Modal Popup Form (Person 1 & Person 2) -->
     <div class="modal-overlay" id="reportModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -333,82 +336,86 @@
         </div>
     </div>
 
+    <!-- JavaScript Section (Person 2, 3 & 4) -->
     <script>
-        // Modal Elements
+        // --- PERSON 2: Modal Open/Close Logic ---
         const modal = document.getElementById('reportModal');
         const modalTitle = document.getElementById('modalTitle');
         const reportForm = document.getElementById('reportForm');
 
-        // Open Modal Function
         function openModal(type) {
             modal.style.display = 'flex';
             modalTitle.innerText = type === 'lost' ? 'Report Lost Item' : 'Report Found Item';
         }
 
-        // Close Modal Function
         function closeModal() {
             modal.style.display = 'none';
             reportForm.reset();
         }
-        // Close when clicking outside modal box
-    window.onclick = function(event) {
-        if (event.target === modal) {
-            closeModal();
-        }
-    }
 
-    // Handle Form Submit (Person 3: Dynamic Card Rendering)
-    reportForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // 1. Get values from form inputs
-        const inputs = reportForm.querySelectorAll('input');
-        const title = inputs[0].value;
-        const location = inputs[1].value;
-        const category = reportForm.querySelector('select').value;
-        const description = reportForm.querySelector('textarea').value;
-        
-        // 2. Determine Lost or Found styling
-        const isLost = modalTitle.innerText.includes('Lost');
-        const badgeClass = isLost ? 'badge-lost' : 'badge-found';
-        const badgeText = isLost ? 'Lost' : 'Found';
-        const btnText = isLost ? 'Contact Owner' : 'Claim Item';
-
-        // 3. Create card element
-        const newCard = document.createElement('div');
-        newCard.className = 'item-card';
-        newCard.setAttribute('data-category', category);
-
-        newCard.innerHTML = `
-            <div class="card-header">
-                <span class="badge ${badgeClass}">${badgeText}</span>
-                <span class="item-detail">Just now</span>
-            </div>
-            <h3 class="item-title">${title}</h3>
-            <p class="item-detail"><strong>Location:</strong> ${location}</p>
-            <p class="item-detail">${description}</p>
-            <button class="claim-btn">${btnText}</button>
-        `;
-
-        // 4. Add card to grid and close modal
-        document.getElementById('itemsGrid').prepend(newCard);
-        closeModal();
-    });
-</script>
-
-        // Close when clicking outside modal box
         window.onclick = function(event) {
             if (event.target === modal) {
                 closeModal();
             }
         }
 
-        // Handle Form Submit
+        // --- PERSON 3: Dynamic Card Rendering on Submit ---
         reportForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Report submitted successfully!');
+            
+            const inputs = reportForm.querySelectorAll('input');
+            const title = inputs[0].value;
+            const location = inputs[1].value;
+            const category = reportForm.querySelector('select').value;
+            const description = reportForm.querySelector('textarea').value;
+            
+            const isLost = modalTitle.innerText.includes('Lost');
+            const badgeClass = isLost ? 'badge-lost' : 'badge-found';
+            const badgeText = isLost ? 'Lost' : 'Found';
+            const btnText = isLost ? 'Contact Owner' : 'Claim Item';
+
+            const newCard = document.createElement('div');
+            newCard.className = 'item-card';
+            newCard.setAttribute('data-category', category);
+
+            newCard.innerHTML = `
+                <div class="card-header">
+                    <span class="badge ${badgeClass}">${badgeText}</span>
+                    <span class="item-detail">Just now</span>
+                </div>
+                <h3 class="item-title">${title}</h3>
+                <p class="item-detail"><strong>Location:</strong> ${location}</p>
+                <p class="item-detail">${description}</p>
+                <button class="claim-btn">${btnText}</button>
+            `;
+
+            document.getElementById('itemsGrid').prepend(newCard);
             closeModal();
         });
+
+        // --- PERSON 4: Search Bar & Category Filter Logic ---
+        const searchBar = document.querySelector('.search-bar');
+        const filterSelect = document.querySelector('.filter-select');
+
+        function filterItems() {
+            const query = searchBar.value.toLowerCase();
+            const category = filterSelect.value;
+            const cards = document.querySelectorAll('.item-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('.item-title').innerText.toLowerCase();
+                const location = card.querySelector('.item-detail').innerText.toLowerCase();
+                const cardCategory = card.getAttribute('data-category') || 'all';
+
+                const matchesSearch = title.includes(query) || location.includes(query);
+                const matchesCategory = category === 'all' || cardCategory === category;
+
+                card.style.display = (matchesSearch && matchesCategory) ? 'flex' : 'none';
+            });
+        }
+
+        searchBar.addEventListener('input', filterItems);
+        filterSelect.addEventListener('change', filterItems);
     </script>
 </body>
 </html>
