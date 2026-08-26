@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoundNest 🪹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --text-main: #ffffff;
+            --text-sub: rgba(255, 255, 255, 0.75);
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-card: rgba(255, 255, 255, 0.18);
+            --badge-lost: #ff758f;
+            --badge-found: #56ab2f;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #4a00e0, #8e2de2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            padding: 20px 0;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .app-container {
+            width: 90%;
+            max-width: 440px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 30px 24px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #fff 0%, #d8b4fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-sub);
+            font-size: 15px;
+            margin-top: 6px;
+            font-weight: 300;
+        }
+
+        .action-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-lost, .btn-found {
+            padding: 14px;
+            border: none;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-lost { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+        .btn-found { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+        .btn-lost:hover, .btn-found:hover {
+            transform: translateY(-3px);
+        }
+
+        .search-container { margin-bottom: 25px; }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            font-size: 14px;
+            color: white;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
+
+        .search-input::placeholder { color: rgba(255, 255, 255, 0.5); }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .card h3 { margin: 0 0 8px; font-size: 18px; }
+        .card p { color: var(--text-sub); margin: 4px 0; font-size: 14px; }
+
+        .badge-lost {
+            color: var(--badge-lost);
+            background: rgba(255, 65, 108, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-found {
+            color: var(--badge-found);
+            background: rgba(56, 239, 125, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: #1e1b4b;
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 24px;
+            width: 85%;
+            max-width: 360px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-header h2 { margin: 0; font-size: 20px; }
+        .close-btn {
+            background: none; border: none; color: white;
+            font-size: 20px; cursor: pointer;
+        }
+
+        .form-label {
+            display: block; margin-bottom: 6px; font-size: 12px;
+            font-weight: 600; text-transform: uppercase; color: var(--text-sub);
+        }
+
+        .form-input {
+            width: 100%; padding: 12px; margin-bottom: 16px;
+            border: 1px solid var(--glass-border); border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1); color: white;
+            box-sizing: border-box; outline: none;
+        }
+
+        .form-input option { background: #1e1b4b; color: white; }
+
+        .submit-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white; border: none; border-radius: 14px;
+            font-weight: 600; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>FoundNest 🪹</h1>
+            <p>Find what you've lost. Return what you've found.</p>
+        </header>
+
+        <div class="action-btns">
+            <button class="btn-lost" onclick="openModal('Lost')">+ Report Lost</button>
+            <button class="btn-found" onclick="openModal('Found')">+ Report Found</button>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="✨ Search items on campus...">
+        </div>
+
+        <div class="section-title">Recent Listings</div>
+        <div id="listings-container">
+            <div class="card">
+                <h3>Blue Water Bottle</h3>
+                <p>Status: <span class="badge-lost">Lost</span></p>
+                <p>Location: Library 2nd Floor</p>
+            </div>
+            <div class="card">
+                <h3>Black College Bag</h3>
+                <p>Status: <span class="badge-found">Found</span></p>
+                <p>Location: Canteen Block A</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>New Report</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="item-form">
+                <label class="form-label">Item Name</label>
+                <input type="text" id="itemName" class="form-input" placeholder="e.g. Black Backpack" required>
+
+                <label class="form-label">Location</label>
+                <input type="text" id="itemLocation" class="form-input" placeholder="e.g. Canteen / Block A" required>
+
+                <label class="form-label">Type</label>
+                <select id="itemType" class="form-input">
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                </select>
+
+                <button type="submit" class="submit-btn">Submit Report ✨</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('reportModal');
+        const itemForm = document.getElementById('item-form');
+        const listingsContainer = document.getElementById('listings-container');
+        const searchInput = document.getElementById('searchInput');
+
+        function openModal(defaultType) {
+            document.getElementById('itemType').value = defaultType;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // --- PERSON 3: REAL-TIME SEARCH FILTER LOGIC ---
+        searchInput.addEventListener('keyup', function() {
+            const query = searchInput.value.toLowerCase();
+            const cards = listingsContainer.getElementsByClassName('card');
+
+            Array.from(cards).forEach(function(card) {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        // PERSON 2: FORM SUBMISSION LOGIC
+        itemForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('itemName').value;
+            const location = document.getElementById('itemLocation').value;
+            const type = document.getElementById('itemType').value;
+            const badgeClass = type === 'Lost' ? 'badge-lost' : 'badge-found';
+
+            const newCardHTML = `
+                <div class="card">
+                    <h3>${name}</h3>
+                    <p>Status: <span class="${badgeClass}">${type}</span></p>
+                    <p>Location: ${location}</p>
+                </div>
+            `;
+
+            listingsContainer.insertAdjacentHTML('afterbegin', newCardHTML);
+            itemForm.reset();
+            closeModal();
+        });
+    </script>
+
+</body>
+</html>
