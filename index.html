@@ -9,15 +9,17 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-        body {
-            background-color: #f5f7fb;
-            color: #333;
-            padding: 20px;
-        }
-
+      body {
+  /* A gorgeous, vibrant colorful gradient background */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: #ffffff; /* Makes text pop nicely against the dark rich colors */
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
         .container {
             max-width: 1100px;
             margin: 0 auto;
@@ -27,95 +29,126 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            padding: 20px 30px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 24px 36px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            margin-bottom: 35px;
         }
 
-        .logo-section h1 {
-            color: #4f46e5;
-            font-size: 28px;
-            font-weight: 700;
-        }
+    .logo-section h1 {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
 
         .logo-section p {
-            color: #6b7280;
+            color: #64748b;
             font-size: 14px;
+            font-weight: 500;
+            margin-top: 2px;
         }
 
         .action-btns {
             display: flex;
-            gap: 12px;
+            gap: 14px;
         }
 
         .btn {
-            padding: 10px 20px;
-            border-radius: 10px;
+            padding: 12px 24px;
+            border-radius: 14px;
             border: none;
             font-weight: 600;
+            font-size: 14px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
         }
 
         .btn-lost {
-            background-color: #ef4444;
+            background: linear-gradient(135deg, #ff4b5c 0%, #ff6b81 100%);
             color: white;
+            box-shadow: 0 6px 20px rgba(255, 75, 92, 0.3);
         }
 
         .btn-found {
-            background-color: #10b981;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
         }
 
         .btn:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
+            transform: translateY(-2px) scale(1.02);
+            filter: brightness(1.05);
         }
 
         .controls {
             display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .search-bar, .filter-select {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 22px;
+            font-size: 15px;
+            color: #334155;
+            outline: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
         }
 
         .search-bar {
             flex: 1;
-            padding: 12px 20px;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
-            background: white;
         }
 
-        .filter-select {
-            padding: 12px 20px;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
-            background: white;
-            cursor: pointer;
+        .search-bar:focus, .filter-select:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
         }
 
         .items-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
         }
 
         .item-card {
-            background: white;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-            border: 1px solid #f0f0f0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(226, 232, 240, 0.8);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(99, 102, 241, 0.12);
         }
 
         .card-header {
@@ -125,51 +158,55 @@
         }
 
         .badge {
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
         .badge-lost {
-            background-color: #fee2e2;
-            color: #dc2626;
+            background: #ffe4e6;
+            color: #e11d48;
         }
 
         .badge-found {
-            background-color: #d1fae5;
-            color: #059669;
+            background: #dcfce7;
+            color: #15803d;
         }
 
         .item-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #1f2937;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
         }
 
         .item-detail {
             font-size: 14px;
-            color: #6b7280;
+            color: #64748b;
+            line-height: 1.5;
         }
 
         .claim-btn {
             margin-top: auto;
             width: 100%;
-            padding: 10px;
-            border: 1px solid #e5e7eb;
-            background: #f9fafb;
-            border-radius: 8px;
-            font-weight: 600;
-            color: #374151;
+            padding: 12px;
+            border: none;
+            background: #f1f5f9;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #475569;
             cursor: pointer;
+            transition: all 0.2s ease;
         }
 
         .claim-btn:hover {
-            background: #f3f4f6;
+            background: #6366f1;
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
         }
 
-        /* Modal Styles */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -177,8 +214,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
             justify-content: center;
             align-items: center;
             z-index: 1000;
@@ -186,72 +223,99 @@
 
         .modal-card {
             background: white;
-            padding: 30px;
-            border-radius: 16px;
-            width: 100%;
+            padding: 36px;
+            border-radius: 24px;
+            width: 90%;
             max-width: 480px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            font-size: 22px;
+            color: #0f172a;
         }
 
         .close-btn {
-            background: none;
+            background: #f1f5f9;
             border: none;
-            font-size: 24px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
             cursor: pointer;
-            color: #9ca3af;
+            color: #64748b;
+            transition: 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
         }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 6px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #374151;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .form-group input, 
         .form-group select, 
         .form-group textarea {
             width: 100%;
-            padding: 10px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
             font-size: 14px;
             outline: none;
+            transition: 0.2s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: #6366f1;
         }
 
         .submit-btn {
             width: 100%;
-            padding: 12px;
-            background-color: #4f46e5;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
             color: white;
             border: none;
-            border-radius: 8px;
-            font-weight: 600;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
             cursor: pointer;
             margin-top: 10px;
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+            transition: all 0.2s ease;
         }
 
         .submit-btn:hover {
-            background-color: #4338ca;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Header Section (Person 1 & Person 2) -->
         <header>
             <div class="logo-section">
                 <h1>FindNest</h1>
@@ -263,7 +327,6 @@
             </div>
         </header>
 
-        <!-- Search & Filter Controls (Person 1 & Person 4) -->
         <div class="controls">
             <input type="text" class="search-bar" placeholder="Search items by keyword...">
             <select class="filter-select">
@@ -275,7 +338,6 @@
             </select>
         </div>
 
-        <!-- Dynamic Items Grid Container (Person 1 & Person 3) -->
         <main class="items-grid" id="itemsGrid">
             <div class="item-card" data-category="accessories">
                 <div class="card-header">
@@ -301,7 +363,6 @@
         </main>
     </div>
 
-    <!-- Modal Popup Form (Person 1 & Person 2) -->
     <div class="modal-overlay" id="reportModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -336,12 +397,12 @@
         </div>
     </div>
 
-    <!-- JavaScript Section (Person 2, 3 & 4) -->
     <script>
-        // --- PERSON 2: Modal Open/Close Logic ---
         const modal = document.getElementById('reportModal');
         const modalTitle = document.getElementById('modalTitle');
         const reportForm = document.getElementById('reportForm');
+        const searchBar = document.querySelector('.search-bar');
+        const filterSelect = document.querySelector('.filter-select');
 
         function openModal(type) {
             modal.style.display = 'flex';
@@ -358,15 +419,44 @@
                 closeModal();
             }
         }
+        // Handle Form Submission and Save to Firestore
+document.getElementById('reportForm').addEventListener('submit', function(e) {
+  e.preventDefault();
 
-        // --- PERSON 3: Dynamic Card Rendering on Submit ---
+  // 1. Grab values from the input fields
+  const title = document.getElementById('itemTitle').value;
+  const location = document.getElementById('itemLocation').value;
+  const description = document.getElementById('itemDesc').value;
+  const email = document.getElementById('userEmail').value;
+  const phone = document.getElementById('userPhone').value;
+  const itemType = document.getElementById('itemType').value; // 'LOST' or 'FOUND'
+
+  // 2. Add to Firestore database
+  db.collection('items').add({
+    title: title,
+    location: location,
+    description: description,
+    email: email,
+    phone: phone,
+    type: itemType,
+    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+  })
+  .then(() => {
+    alert('Item listed successfully on FindNest!');
+    document.getElementById('reportForm').reset();
+  })
+  .catch((error) => {
+    console.error('Error adding item: ', error);
+  });
+});
+
         reportForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
             const inputs = reportForm.querySelectorAll('input');
             const title = inputs[0].value;
-            const location = inputs[1].value;
             const category = reportForm.querySelector('select').value;
+            const location = inputs[1].value;
             const description = reportForm.querySelector('textarea').value;
             
             const isLost = modalTitle.innerText.includes('Lost');
@@ -393,18 +483,17 @@
             closeModal();
         });
 
-        // --- PERSON 4: Search Bar & Category Filter Logic ---
-        const searchBar = document.querySelector('.search-bar');
-        const filterSelect = document.querySelector('.filter-select');
-
         function filterItems() {
-            const query = searchBar.value.toLowerCase();
-            const category = filterSelect.value;
+            const query = searchBar ? searchBar.value.toLowerCase() : '';
+            const category = filterSelect ? filterSelect.value : 'all';
             const cards = document.querySelectorAll('.item-card');
 
             cards.forEach(card => {
-                const title = card.querySelector('.item-title').innerText.toLowerCase();
-                const location = card.querySelector('.item-detail').innerText.toLowerCase();
+                const titleEl = card.querySelector('.item-title');
+                const locationEl = card.querySelector('.item-detail');
+                
+                const title = titleEl ? titleEl.innerText.toLowerCase() : '';
+                const location = locationEl ? locationEl.innerText.toLowerCase() : '';
                 const cardCategory = card.getAttribute('data-category') || 'all';
 
                 const matchesSearch = title.includes(query) || location.includes(query);
@@ -414,8 +503,52 @@
             });
         }
 
-        searchBar.addEventListener('input', filterItems);
-        filterSelect.addEventListener('change', filterItems);
+        if (searchBar) {
+            searchBar.addEventListener('input', filterItems);
+        }
+
+        if (filterSelect) {
+            filterSelect.addEventListener('change', filterItems);
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('claim-btn')) {
+                const title = e.target.closest('.item-card').querySelector('.item-title').innerText;
+                const isContact = e.target.innerText === 'Contact Owner';
+                
+                if (isContact) {
+                    alert(`Contact details for "${title}":\nEmail: student@gvpce.ac.in\nPhone: +91 98765 43210`);
+                } else {
+                    alert(`Claim request for "${title}" has been sent! Check your email for further instructions.`);
+                }
+            }
+        });
     </script>
+    <!-- Load Firebase Core and Firestore directly from CDN -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+<script>
+// Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCP6qOdQPRM1iU8xfnvnfBwv3s0r6MeBCk",
+    authDomain: "findnest-ed726.firebaseapp.com",
+    projectId: "findnest-ed726",
+    storageBucket: "findnest-ed726.firebasestorage.app",
+    messagingSenderId: "640738555498",
+    appId: "1:640738555498:web:9c6f6b1c559d8a2450fc13",
+    measurementId: "G-V57VS54DHH"
+  };
+
+  // Initialize Firebase and Firestore Database
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  function showRealContact(title, email, phone) {
+  const ownerEmail = email ? email : "No email provided";
+  const ownerPhone = phone ? phone : "No phone provided";
+  
+  alert(`Contact details for "${title}":\nEmail: ${ownerEmail}\nPhone: ${ownerPhone}`);
+}
+</script>
 </body>
 </html>
